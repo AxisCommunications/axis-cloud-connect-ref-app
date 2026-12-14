@@ -27,8 +27,8 @@
     "format:fix": "biome format --write"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.7",
-    "concurrently": "10.0.7"
+    "@biomejs/biome": "2.6.10",
+    "concurrently": "10.1.0"
   },
   "description": "A reference implementation for integration with Axis Cloud Connect APIs",
   "author": "Axis Communications",
