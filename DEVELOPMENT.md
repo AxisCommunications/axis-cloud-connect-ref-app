@@ -164,6 +164,7 @@ npm run test:watch --workspace packages/backend
 packages/backend/src/
     index.test.ts              Callback state cookie, PKCE + client authentication, CSRF-token issuance, refresh-token/logout CSRF enforcement, session-info decoding, rate limits, concurrent refresh, token response validation, response headers
     csrf.test.ts               CSRF token generation and constant-time validation
+    frontend.test.ts           Serving the built frontend: client-side routes, backend route precedence, cache headers
 
 packages/frontend/src/
     auth/tokens.test.ts        getToken() caching, refresh, deduplication, error recovery, OAuth callback token parsing
@@ -227,6 +228,18 @@ Each login is protected in three ways:
 | -------- | ------- | ------- |
 | `PORT` | `3000` | Port the backend listens on |
 | `OAUTH2_SCOPES` | `openid offline video_service` | Scopes requested at login. `offline` is required to get a refresh token |
+| `FRONTEND_DIST_DIR` | _(unset)_ | Directory with a built frontend to serve from the backend |
+
+### Serving the frontend from the backend
+
+By default the frontend and backend run separately. To run both on one origin, build the frontend
+with `VITE_API_BASE_URL` empty and set these backend variables:
+
+- `FRONTEND_DIST_DIR` to the build output, as an absolute path or relative to where the backend starts
+- `CORS_ORIGIN` to the shared origin, since it is also where the backend redirects after login
+- `OAUTH2_REDIRECT_URI` to `/callback` on the shared origin
+
+Paths without a file extension return `index.html`, except under `/api` and `/auth`.
 
 ### Before you go to production
 
