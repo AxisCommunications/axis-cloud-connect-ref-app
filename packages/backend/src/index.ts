@@ -14,6 +14,7 @@ import express, { type CookieOptions } from "express";
 import rateLimit from "express-rate-limit";
 
 import { generateCsrfToken, isValidCsrfToken } from "./csrf";
+import { serveFrontend } from "./frontend";
 import { generatePkcePair } from "./pkce";
 
 // ── Types ───────────────────────────────────────────────────────────────────
@@ -473,6 +474,12 @@ export function createApp(): {
     res.clearCookie(SESSION_COOKIE_NAME, sessionCookieOptions);
     res.status(200).json({ status: "logged_out" });
   });
+
+  // ── Frontend (optional) ───────────────────────────────────────────────────
+  const frontendDirectory = process.env.FRONTEND_DIST_DIR;
+  if (frontendDirectory !== undefined && frontendDirectory !== "") {
+    serveFrontend(app, frontendDirectory);
+  }
 
   // ── Error handling ────────────────────────────────────────────────────────
   app.use(

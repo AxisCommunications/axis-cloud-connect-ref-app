@@ -147,7 +147,7 @@ It provides exactly these endpoints:
 - Rate-limit authentication endpoints. Login/callback use a strict limit; session endpoints (`/api/*`, `/auth/logout`) use a higher one because short-lived access tokens make each tab refresh about once a minute.
 - Serialize token refreshes per session so parallel tabs never reuse a rotated refresh token.
 - Validate token endpoint responses before creating or updating a session. Log only the HTTP status and OAuth `error` code, never the response body.
-- Send `Cache-Control: no-store` on all backend responses.
+- Send `Cache-Control: no-store` on all backend responses, except frontend files served through `FRONTEND_DIST_DIR`.
 - Validate `state` parameter on OAuth callbacks to prevent CSRF, and require it to match the browser's `ref_app_oauth_state` cookie.
 - Use PKCE (`S256`) on every authorization request, in addition to client authentication.
 - Require a session-bound `X-CSRF-Token` header (synchronizer token pattern) on state-changing, cookie-authenticated endpoints (`/api/refresh-token`, `/auth/logout`).

@@ -24,6 +24,9 @@ The backend is intentionally minimal — the app logic lives in `src/index.ts` (
 `createApp()` factory) and the entrypoint is `src/server.ts` (environment validation and server
 startup). It uses in-memory session storage.
 
+The backend can also serve the built frontend from its own origin, see
+[Serving the frontend from the backend](../../DEVELOPMENT.md#serving-the-frontend-from-the-backend).
+
 For the main endpoint reference and the detailed OAuth and token-refresh flows, see the
 [Development Guide](../../DEVELOPMENT.md#backend-design).
 
